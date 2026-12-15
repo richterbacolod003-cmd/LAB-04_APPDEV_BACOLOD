@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Service Request</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Help Desk</h1>
+        <p>Report and track computer laboratory problems</p>
+
+        <!-- Weather API Widget -->
+        <div class="weather-bar" aria-live="polite">
+            <span id="weatherLocationLabel">Lab / Campus Weather:</span>
+            <input type="text" id="weatherQueryInput" placeholder="City or location (e.g., Valencia, PH)" aria-label="Weather location">
+            <button type="button" id="refreshWeatherBtn" class="secondary small-btn">Check Weather</button>
+            <span id="weatherStatus" class="weather-pill">Loading weather...</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Submit a Service Request</h2>
+            <p>Complete the form to report a technical problem.</p>
+
+            <form id="requestForm">
+                <label for="studentName">Student Name *</label>
+                <input type="text" id="studentName" maxlength="80" required>
+
+                <label for="category">Problem Category *</label>
+                <select id="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Network">Network</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="priority">Priority *</label>
+                <select id="priority" required>
+                    <option value="">Select priority</option>
+                    <option value="Low">Low</option>
+                    <option value="Normal">Normal</option>
+                    <option value="High">High</option>
+                </select>
+
+                <label for="location">Laboratory Location *</label>
+                <input type="text" id="location" maxlength="100" required placeholder="e.g., Computer Laboratory 1">
+
+                <label for="description">Problem Description *</label>
+                <textarea id="description" rows="4" maxlength="1000" required
+                    placeholder="Describe the technical problem"></textarea>
+
+                <button type="submit">Submit Request</button>
+                <button type="reset" class="secondary">Clear Form</button>
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card">
+            <h2>Submitted Requests</h2>
+            <p>Click on any request row to view full details.</p>
+
+            <!-- Search and Status Filter Controls -->
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label for="searchInput">Search (Reference No. or Category)</label>
+                    <input type="text" id="searchInput" placeholder="e.g., SH- or Hardware">
+                </div>
+                <div class="control-group">
+                    <label for="statusFilter">Filter by Status</label>
+                    <select id="statusFilter">
+                        <option value="All">All Requests</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reference No.</th>
+                            <th>Student</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestList"></tbody>
+                </table>
+            </div>
+
+            <!-- Request Details View -->
+            <div id="detailsPanel" class="details-panel hidden" aria-live="polite">
+                <div class="details-header">
+                    <h3>Request Details: <span id="detailRef"></span></h3>
+                    <button type="button" id="closeDetailsBtn" class="secondary small-btn">Close</button>
+                </div>
+                <div class="details-grid">
+                    <p><strong>Submitted By:</strong> <span id="detailStudent"></span></p>
+                    <p><strong>Submission Date:</strong> <span id="detailDate"></span></p>
+                    <p><strong>Laboratory Location:</strong> <span id="detailLocation"></span></p>
+                    <p><strong>Status:</strong>
+                        <select id="detailStatusSelect" aria-label="Update Request Status">
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </p>
+                </div>
+                <div class="details-desc">
+                    <strong>Problem Description:</strong>
+                    <p id="detailDescription"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>BSIT Laboratory 4 | Student Help Desk Prototype</p>
+    </footer>
+
+</body>
+
+</html>
